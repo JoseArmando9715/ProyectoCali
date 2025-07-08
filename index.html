@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="./styles/login.css">
+     <script src="Js\jquery-3.7.1.min.js"></script>
+     <script src="Js/index.js"></script>
+    <style>
+        #mensaje-error {
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        #loading-circle {
+            display: none;
+            margin: 20px auto;
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #3498db;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Iniciar Sesión</h2>
+        <form id="form-login"  method="POST">
+            <label for="correo">Usuario</label>
+            <input type="text" id="correo" name="correo" required>
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena" required>
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <div id="loading-circle"></div>
+        <div id="mensaje-error"></div>
+
+        <div class="extra-links">
+            <a href="forgot_password.html">Olvidé mi contraseña</a>
+            <a href="register.html">Registrarse</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Configuración de Ponderaciones</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+ <link rel="stylesheet" href="/styles/Pon&Grup.css">
+</head>
+<body>
+
+<div class="card">
+  <h2>Configuración de Ponderaciones por Grupo</h2>
+  <p>Configure las ponderaciones específicas para cada grupo</p>
+
+  <div class="form-group">
+    <select id="grupo">
+      <option value="">Seleccionar grupo</option>
+      <option value="A">Grupo A</option>
+      <option value="B">Grupo B</option>
+      <option value="C">Grupo C</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="nombre" placeholder="Nombre (Ej: Examen)">
+    <input type="number" id="valor" placeholder="Valor (%)" min="1" max="100">
+    <button id="agregar">Agregar</button>
+  </div>
+
+  <div id="mensaje" class="alert" style="display: none;"></div>
+
+  <table class="table" id="tabla-ponderaciones">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Valor (%)</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div style="text-align: right; margin-top: 20px;">
+    <button id="guardar">Guardar Ponderaciones</button>
+  </div>
+</div>
+
+<script>
+  const ponderaciones = {}
+
+  function actualizarTabla(grupo) {
+    const lista = ponderaciones[grupo] || []
+    const tbody = $("#tabla-ponderaciones tbody")
+    tbody.empty()
+    let total = 0
+
+    lista.forEach((p, index) => {
+      total += Number(p.valor)
+      tbody.append(`
+        <tr>
+          <td>${p.nombre}</td>
+          <td>${p.valor}%</td>
+          <td><button class="btn-delete" data-index="${index}">Eliminar</button></td>
+        </tr>
+      `)
+    })
+
+    $("#mensaje").hide()
+
+    if (total !== 100 && lista.length > 0) {
+      $("#mensaje").text("La suma actual es " + total + "%. Debe ser exactamente 100%.").show()
+    }
+  }
+
+  $(document).on("click", "#agregar", function () {
+    const grupo = $("#grupo").val()
+    const nombre = $("#nombre").val().trim()
+    const valor = parseFloat($("#valor").val())
+
+    if (!grupo) return alert("Seleccione un grupo.")
+    if (!nombre) return alert("El nombre es obligatorio.")
+    if (!valor || valor <= 0) return alert("Ingrese un valor válido.")
+
+    if (!ponderaciones[grupo]) ponderaciones[grupo] = []
+    ponderaciones[grupo].push({ nombre, valor })
+
+    $("#nombre").val("")
+    $("#valor").val("")
+    actualizarTabla(grupo)
+  })
+
+  $(document).on("click", ".btn-delete", function () {
+    const index = $(this).data("index")
+    const grupo = $("#grupo").val()
+    ponderaciones[grupo].splice(index, 1)
+    actualizarTabla(grupo)
+  })
+
+  $(document).on("change", "#grupo", function () {
+    actualizarTabla($(this).val())
+  })
+
+  $(document).on("click", "#guardar", function () {
+    const grupo = $("#grupo").val()
+    if (!grupo) return alert("Seleccione un grupo.")
+    const total = ponderaciones[grupo]?.reduce((acc, p) => acc + Number(p.valor), 0) || 0
+    if (total !== 100) return alert("La suma debe ser exactamente 100%.")
+    alert("Ponderaciones guardadas correctamente para el grupo " + grupo)
+  })
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carga de Lista de Alumnos</title>
+  <script src="\ProyectoCali\Js\jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../styles/cargar.css">
+  <script src="\ProyectoCali\Js\carga.js"></script>
+</head>
+<body>
+
+  <div class="contenedor">
+    <h2>Carga de Lista de Alumnos</h2>
+    <p class="descripcion">Importe su lista de alumnos desde un archivo Excel, CSV o PDF</p>
+
+    <div class="entrada-archivos">
+      <input type="text" placeholder="Excel/CSV">
+      <button id="pdfBtn">PDF</button>
+    </div>
+
+    <div class="drop-zone" id="drop-area">
+      <div class="icono-archivo">📄</div>
+      <p><strong>Haga clic para cargar</strong> o arrastre y suelte</p>
+      <p class="info">PDF (MAX. 10MB)</p>
+      <input type="file" id="fileElem" hidden>
+    </div>
+
+    <button class="btn-cargar">
+      ⬆ Cargar Archivo
+    </button>
+  </div>
+
+
+</body>
+</html>

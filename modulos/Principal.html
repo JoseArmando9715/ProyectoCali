@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>SISTEMA DE GESTIÓN DE CALIFICACIONES</title>
+  <script src="\ProyectoCali\Js\jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../styles/principal.css">
+</head>
+<body>
+
+<header>
+    <div class="contenido">
+        <h1>SISTEMA DE GESTIÓN DE CALIFICACIONES</h1>
+        <!-- Icono grande de cerrar sesión (SVG) -->
+        <a href="../php/salir.php"> <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="red" viewBox="0 0 24 24">
+            <path d="M16 13v-2H7V8l-5 4 5 4v-3h9zM20 3h-9a1 1 0 0 0 0 2h9v14h-9a1 1 0 0 0 0 2h9a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/>
+          </svg></a>
+     
+
+    </div>
+</header>
+
+<nav>
+  <button class="tab-button active" data-url="\ProyectoCali\modulos\Visualizacion.html">Grupos Registrados</button>
+  <button class="tab-button" data-url="\ProyectoCali\modulos\Gestion_Grupos.html">Gestion de grupos</button>
+  <button class="tab-button" data-url="\ProyectoCali\modulos\Ponderaciones.html">Ponderaciones</button>
+  <button class="tab-button" data-url="secciones/calificaciones.html">Calificaciones</button>
+  <button class="tab-button" data-url="\ProyectoCali\modulos\Cargar.html">Carga de Alumnos</button>
+  <button class="tab-button" data-url="secciones/registro.html">Registro Manual</button>
+</nav>
+
+<div id="Vista">
+  <!-- Aquí se cargará el contenido dinámico -->
+</div>
+
+<script>
+  function cargarContenido(url) {
+    $('#Vista').load(url);
+  }
+
+  $(document).ready(function () {
+    // Cargar contenido inicial
+    cargarContenido('\\ProyectoCali\\modulos\\Visualizacion.html');
+
+    // Manejo de pestañas
+    $('.tab-button').click(function () {
+      $('.tab-button').removeClass('active');
+      $(this).addClass('active');
+
+      const url = $(this).data('url');
+      cargarContenido(url);
+    });
+  });
+</script>
+
+</body>
+</html>
